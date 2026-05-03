@@ -1,0 +1,27 @@
+version: '3.9'  # Docker Compose file format version
+
+services:
+  postgres:
+    image: postgres:16  # Use the latest stable PostgreSQL version
+    container_name: postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: myuser         # Database username
+      POSTGRES_PASSWORD: mypassword # Database password
+      POSTGRES_DB: mydatabase       # Default database name
+    ports:
+      - "5432:5432"  # Host:Container port mapping
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persistent storage
+  web:
+    build: .
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+volumes:
+  postgres_data:
+    driver: local
+
